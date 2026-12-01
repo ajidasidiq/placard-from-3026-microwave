@@ -15,6 +15,10 @@ ENTRY = (
 
 
 def main() -> None:
+    # One deadpan sentence: fail loudly instead of shipping a card that
+    # breaks the brief's single-sentence shape.
+    if not ENTRY.strip() or ENTRY.count(".") != 1:
+        raise SystemExit("entry must be a single sentence")
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
